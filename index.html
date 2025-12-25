@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Penguin 🐧</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background: #000; color: white; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .bg-luxury {
+            background: radial-gradient(circle at center, #2c041c 0%, #000 100%);
+            width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;
+            transition: background 1.5s ease;
+            position: relative;
+        }
+
+        .glass-card {
+            width: 90%; max-width: 380px; height: 88vh;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 20px;
+            text-align: center; box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+            position: relative; z-index: 10;
+        }
+
+        .section { display: none; width: 100%; flex-direction: column; align-items: center; }
+        .active { display: flex !important; animation: fadeIn 0.8s ease forwards; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #d4af37; margin: 10px 0; }
+
+        .video-box-9-16 {
+            width: 85%; aspect-ratio: 9 / 16; background: #000;
+            border-radius: 20px; border: 2px solid #d4af37;
+            overflow: hidden; margin: 10px 0;
+        }
+
+        video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .btn-luxury {
+            background: #d4af37; border: none; padding: 14px 35px;
+            color: #000; font-weight: 800; border-radius: 50px;
+            cursor: pointer; box-shadow: 0 4px 0 #7e651a;
+            margin-top: 15px; font-size: 0.85rem; text-transform: uppercase;
+            z-index: 20;
+        }
+
+        .sticker { width: 70px; height: 70px; border-radius: 50%; border: 3px solid #d4af37; position: absolute; object-fit: cover; z-index: 110; }
+        .s-left { bottom: -20px; left: -10px; transform: rotate(-12deg); }
+        .s-right { top: -20px; right: -10px; transform: rotate(12deg); }
+
+        /* Balloons */
+        .balloon {
+            position: absolute; bottom: -100px; width: 45px; height: 60px;
+            border-radius: 50%; z-index: 5; animation: floatUp 3s ease-in forwards;
+        }
+        @keyframes floatUp { 0% { transform: translateY(0); } 100% { transform: translateY(-120vh); } }
+
+        /* Party Poppers */
+        .popper {
+            position: absolute; width: 8px; height: 8px; 
+            z-index: 100; animation: burst 3s ease-out forwards;
+        }
+        @keyframes burst {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) rotate(360deg); opacity: 0; }
+        }
+
+        #cakeDisplay { font-size: 5rem; transition: all 0.6s ease; margin: 15px 0; }
+        .candles-off { filter: grayscale(1) brightness(0.3); transform: scale(0.9); }
+    </style>
+</head>
+<body>
+
+    <audio id="hbdSong" loop>
+        <source src="hbd.mp4" type="audio/mp4">
+    </audio>
+
+    <div class="bg-luxury" id="bg">
+        <div class="glass-card">
+            
+            <div id="p1" class="section active">
+                <h1>Oyeee Yeddelu KUMBAKARNII it's ur special day 🎂</h1>
+                <div style="font-size: 3rem; color: #ffafbd; margin: 15px 0; font-weight: bold;">08-01-26</div>
+                <p>✨ My favourite hooman 🧿🎀 ✨</p>
+                <button class="btn-luxury" onclick="startExperience()">LET'S CELEBRATE</button>
+            </div>
+
+            <div id="p2" class="section">
+                <h1>HAPPY BRDYYY 🐧🌷</h1>
+                <div class="video-box-9-16">
+                    <video id="teaserVid" autoplay muted playsinline loop>
+                        <source src="teaser.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <button class="btn-luxury" onclick="showNext(3)">COME WITH ME</button>
+            </div>
+
+            <div id="p3" class="section">
+                <p style="font-style: italic; color: #ffafbd;">Enter your virtual private room</p>
+                <button class="btn-luxury" onclick="enterRoom()">OPEN THE DOOR 🚪</button>
+            </div>
+
+            <div id="p4" class="section">
+                <h2 id="roomStatus" style="color: #222;">Hmm it's a bit dark in here </h2>
+                <div id="cakeDisplay" style="display:none;">🎂</div>
+                <div id="roomControls">
+                    <button class="btn-luxury" onclick="turnOnLights()">Turn on Lights 💡</button>
+                </div>
+                <div id="partyButtons" style="display:none;">
+                    <button class="btn-luxury" onclick="doBalloons()">Fly Balloons 🎈</button>
+                    <button class="btn-luxury" onclick="showCake()">Get Cake 🍰</button>
+                </div>
+                <button id="blowBtn" class="btn-luxury" style="display:none; background:#87CEEB;" onclick="blowCandles()">Blow the Candles 🌬️</button>
+                <button id="masterBtn" class="btn-luxury" style="display:none;" onclick="showNext(5)">view Birthday masterpiece 😎🥴</button>
+            </div>
+
+            <div id="p5" class="section">
+                <div class="video-box-9-16">
+                    <video id="vidPlayer" controls onended="showMsgBtn()">
+                        <source src="birthday_video.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <button id="msgBtn" class="btn-luxury" style="display:none;" onclick="showNext(6)">Final Note💌</button>
+            </div>
+
+            <div id="p6" class="section">
+                <div style="background:white; color:black; padding:30px 15px; border-radius:20px; font-family:'Dancing Script'; font-size: 1.3rem; position:relative; width: 80%;">
+                    <img src="sticker_pic.jpeg" class="sticker s-left">
+                    <img src="sticker_pic.jpeg" class="sticker s-right">
+                    After a month and a half of preparation, I’ve finally brought this idea to life.
+                    Just a small gesture, crafted with a lot of care 😇🤍.
+                    Hope it brings a smile to your face.
+                </div>
+                <button class="btn-luxury" style="background:#000; color:#d4af37; margin-top:35px;" onclick="exitBrowser()">Happy Times ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const song = document.getElementById('hbdSong');
+
+        function startExperience() {
+            song.play(); showNext(2);
+        }
+
+        function showNext(pageId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('p' + pageId).classList.add('active');
+            if(pageId === 5) { song.volume = 0.1; } else { song.volume = 1.0; }
+        }
+
+        function enterRoom() {
+            document.getElementById('bg').style.background = '#000'; showNext(4);
+        }
+
+        function turnOnLights() {
+            document.getElementById('bg').style.background = 'radial-gradient(circle at center, #2c041c 0%, #000 100%)';
+            document.getElementById('roomStatus').innerText = "That's better! ✨";
+            document.getElementById('roomStatus').style.color = "#d4af37";
+            document.getElementById('roomControls').style.display = 'none';
+            document.getElementById('partyButtons').style.display = 'block';
+        }
+
+        function doBalloons() {
+            for(let i=0; i<25; i++) {
+                setTimeout(() => {
+                    const b = document.createElement('div');
+                    b.className = 'balloon';
+                    const colors = ['#ffafbd', '#ffc3a0', '#d4af37', '#ff6b6b', '#4ecdc4'];
+                    b.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    b.style.left = Math.random() * 90 + 'vw';
+                    document.getElementById('bg').appendChild(b);
+                }, i * 120);
+            }
+        }
+
+        function showCake() {
+            document.getElementById('partyButtons').style.display = 'none';
+            document.getElementById('cakeDisplay').style.display = 'block';
+            document.getElementById('blowBtn').style.display = 'inline-block';
+        }
+
+        function blowCandles() {
+            document.getElementById('cakeDisplay').classList.add('candles-off');
+            document.getElementById('blowBtn').style.display = 'none';
+            
+            // Trigger Poppers
+            createPopperBurst(50);
+
+            setTimeout(() => {
+                alert("✨ Make a wish... Happy Birthday! ✨");
+                document.getElementById('masterBtn').style.display = 'inline-block';
+            }, 600);
+        }
+
+        function createPopperBurst(count) {
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'popper';
+                p.style.left = '50%';
+                p.style.top = '50%';
+                p.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                p.style.setProperty('--x', (Math.random() - 0.5) * 400 + 'px');
+                p.style.setProperty('--y', (Math.random() - 0.5) * 600 + 'px');
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 2000);
+            }
+        }
+
+        function showMsgBtn() { document.getElementById('msgBtn').style.display = 'inline-block'; }
+
+        function exitBrowser() {
+            song.pause();
+            document.body.innerHTML = "<div class='bg-luxury'><h1 style='color:#d4af37; font-family:Dancing Script; font-size:3.5rem;'>Happy Times ✨</h1></div>";
+        }
+    </script>
+</body>
+</html>
